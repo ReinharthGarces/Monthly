@@ -1,0 +1,33 @@
+<h2>Últimos consumos</h2>
+
+@if (orderedExpenses().length === 0) {
+  <p>No hay gastos cargados.</p>
+} @else {
+
+  <ul>
+    @for (expense of orderedExpenses(); track expense.id) {
+
+      <li>
+        <strong>{{ expense.description }}</strong>
+
+        - {{ expense.amount | currency:'USD' }}
+
+        - {{ expense.person }}
+
+        - {{ expense.month }}
+
+        @if (expense.installments > 1) {
+          <span>
+            | Cuota {{ expense.currentInstallment ?? 1 }}
+            de {{ expense.installments }}
+            ({{ (expense.amount / expense.installments) | currency:'USD' }})
+          </span>
+        }
+
+      </li>
+
+    }
+  </ul>
+}
+
+

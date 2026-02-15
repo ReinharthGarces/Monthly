@@ -1,0 +1,23 @@
+<h2>Resumen Total</h2>
+
+@if (total() === 0) {
+  <p>No hay gastos cargados.</p>
+} @else {
+
+  <div class="total-card">
+    <h3>Total General</h3>
+    <p>{{ total() | currency:'USD' }}</p>
+  </div>
+
+  <div class="person-card">
+    <h3>Persona A</h3>
+    <p>{{ totalByPerson().totalA | currency:'USD' }}</p>
+  </div>
+
+  <div class="person-card">
+    <h3>Persona B</h3>
+    <p>{{ totalByPerson().totalB | currency:'USD' }}</p>
+  </div>
+
+}
+

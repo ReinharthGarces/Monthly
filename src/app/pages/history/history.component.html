@@ -1,0 +1,26 @@
+<h2>Historial por Mes</h2>
+
+<input
+  type="month"
+  (change)="onMonthChange($any($event.target).value)"
+/>
+
+@if (selectedMonth()) {
+
+  <div>
+    <h3>Total del mes</h3>
+    <p>{{ total() | currency:'USD' }}</p>
+  </div>
+
+  <div>
+    <h4>Persona A</h4>
+    <p>{{ totalByPerson().totalA | currency:'USD' }}</p>
+  </div>
+
+  <div>
+    <h4>Persona B</h4>
+    <p>{{ totalByPerson().totalB | currency:'USD' }}</p>
+  </div>
+
+}
+

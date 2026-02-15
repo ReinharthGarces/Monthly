@@ -1,0 +1,39 @@
+<h2>Nuevo gasto</h2>
+
+<form [formGroup]="expenseForm" (ngSubmit)="submit()">
+
+  <label>
+    Quién gastó
+    <select formControlName="person">
+      <option value="">Seleccionar</option>
+      <option value="A">Yo</option>
+      <option value="B">Mi pareja</option>
+    </select>
+  </label>
+
+  <label>
+    Descripción
+    <input type="text" formControlName="description" />
+  </label>
+
+  <label>
+    Monto
+    <input type="number" formControlName="amount" />
+  </label>
+
+  <label>
+    Mes
+    <input type="month" formControlName="month" />
+  </label>
+
+  <label>
+    Cuotas
+    <input type="number" formControlName="installments" />
+  </label>
+
+  <button type="submit" [disabled]="expenseForm.invalid">
+    Guardar gasto
+  </button>
+
+</form>
+
