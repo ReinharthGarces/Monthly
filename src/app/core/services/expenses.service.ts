@@ -47,18 +47,27 @@ export class ExpensesService {
 
 
 // Funcionalidad para el historial por mes
-  selectedMonth = signal<string | null>(null);
-  expensesBySelectedMonth = computed(() => {
+selectedMonth = signal<string | null>(null);
+
+// 🔹 Filtrar por mes usando createdAt
+expensesBySelectedMonth = computed(() => {
   const month = this.selectedMonth();
   if (!month) return [];
 
-  return this._expenses().filter(e => e.month === month);
+  return this._expenses().filter(e => {
+    const expenseMonth = e.createdAt.toISOString().slice(0, 7); 
+    // formato "YYYY-MM"
+    return expenseMonth === month;
+  });
 });
+
+// 🔹 Total del mes seleccionado
 totalBySelectedMonth = computed(() => {
   return this.expensesBySelectedMonth()
     .reduce((sum, e) => sum + e.amount, 0);
 });
 
+// 🔹 Total por persona en ese mes
 totalByPersonSelectedMonth = computed(() => {
   const expenses = this.expensesBySelectedMonth();
 
@@ -72,5 +81,37 @@ totalByPersonSelectedMonth = computed(() => {
 
   return { totalA, totalB };
 });
+
+// 🔹 Balance del mes seleccionado
+monthlyBalance = computed(() => {
+  const total = this.totalBySelectedMonth();
+  const { totalA, totalB } = this.totalByPersonSelectedMonth();
+
+  if (total === 0) {
+    return null;
+  }
+
+  const share = total / 2;
+
+  const diffA = totalA - share;
+  const diffB = totalB - share;
+
+  if (diffA > 0) {
+    return {
+      owes: 'B',
+      amount: Math.abs(diffA)
+    };
+  }
+
+  if (diffB > 0) {
+    return {
+      owes: 'A',
+      amount: Math.abs(diffB)
+    };
+  }
+
+  return null; // están iguales
+});
+
 
 }

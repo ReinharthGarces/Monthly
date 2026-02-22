@@ -2,6 +2,7 @@
 
 <input
   type="month"
+  [value]="selectedMonth()"
   (change)="onMonthChange($any($event.target).value)"
 />
 
@@ -9,18 +10,20 @@
 
   <div>
     <h3>Total del mes</h3>
-    <p>{{ total() | currency:'USD' }}</p>
+    <p>{{ totalBySelectedMonth() | currency:'USD' }}</p>
   </div>
 
   <div>
     <h4>Persona A</h4>
-    <p>{{ totalByPerson().totalA | currency:'USD' }}</p>
+    <p>{{ totalByPersonSelectedMonth().totalA | currency:'USD' }}</p>
   </div>
 
   <div>
     <h4>Persona B</h4>
-    <p>{{ totalByPerson().totalB | currency:'USD' }}</p>
+    <p>{{ totalByPersonSelectedMonth().totalB | currency:'USD' }}</p>
   </div>
 
 }
+
+
 
